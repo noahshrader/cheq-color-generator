@@ -30,23 +30,31 @@ body {
   background-color: var(--secondary-bg);
   color: var(--text-primary);
   line-height: 1.6;
-  padding: var(--spacing-lg);
+  padding-top: 100px;
 }
 
 /* Header & Controls */
 .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   background-color: var(--primary-bg);
-  border-radius: var(--radius);
-  padding: var(--spacing-lg);
-  margin-bottom: var(--spacing-lg);
-  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .header h1 {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 600;
-  margin-bottom: var(--spacing-xs);
   color: var(--text-primary);
+  white-space: nowrap;
+  margin: 0;
 }
 
 .header p {
@@ -57,23 +65,16 @@ body {
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--spacing-sm);
-  align-items: flex-start;
-}
-
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
+  align-items: center;
   flex: 1;
-  min-width: 200px;
 }
 
-.input-group label {
+.input-group {\n  display: flex;\n  flex-direction: row;\n  gap: var(--spacing-xs);\n  align-items: center;\n  flex: 1;\n  max-width: 400px;\n  position: relative;\n}\n\n.input-group label {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .input-group input {
@@ -91,7 +92,7 @@ body {
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 10px 16px;
   border: none;
   border-radius: 6px;
   font-size: 14px;
@@ -101,7 +102,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
-  align-self: flex-end;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -133,10 +134,12 @@ body {
 }
 
 .error-message {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
   color: #d73a49;
-  font-size: 13px;
-  margin-top: var(--spacing-xs);
-  min-height: 18px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 /* Main Layout */
@@ -145,6 +148,7 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-lg);
+  padding: 0 var(--spacing-lg);
 }
 
 .column {
@@ -344,23 +348,27 @@ body {
 
 @media (max-width: 640px) {
   body {
-    padding: var(--spacing-sm);
+    padding-top: 140px;
   }
 
   .header {
+    flex-direction: column;
+    align-items: flex-start;
     padding: var(--spacing-md);
   }
 
   .header h1 {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .controls {
     flex-direction: column;
+    width: 100%;
   }
 
   .input-group {
-    min-width: 100%;
+    width: 100%;
+    max-width: none;
   }
 
   .btn {
